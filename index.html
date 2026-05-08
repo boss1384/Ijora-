@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG WADA VTU</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:system-ui,sans-serif;
+}
+
+body{
+background:#0a0a0a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+transition:0.3s;
+}
+
+body.light{
+background:#f3f4f6;
+color:#000;
+}
+
+.mobile-frame{
+width:390px;
+height:844px;
+background:#0f172a;
+border-radius:40px;
+overflow:hidden;
+position:relative;
+box-shadow:0 20px 50px rgba(0,0,0,0.7);
+}
+
+.topbar{
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+color:white;
+}
+
+.header{
+padding:10px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.avatar{
+width:50px;
+height:50px;
+border-radius:50%;
+background:#2563eb;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+}
+
+.balance-card{
+margin:20px;
+padding:25px;
+border-radius:25px;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:white;
+}
+
+.balance{
+font-size:34px;
+font-weight:bold;
+margin-top:10px;
+}
+
+button{
+padding:14px;
+border:none;
+border-radius:14px;
+background:#2563eb;
+color:white;
+font-weight:600;
+cursor:pointer;
+width:100%;
+margin-top:10px;
+}
+
+.services{
+padding:20px;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.service{
+text-align:center;
+color:white;
+cursor:pointer;
+}
+
+.icon{
+width:60px;
+height:60px;
+background:#1e293b;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:auto;
+font-size:28px;
+margin-bottom:8px;
+}
+
+.page{
+display:none;
+padding:20px;
+color:white;
+height:100%;
+overflow:auto;
+}
+
+.page.active{
+display:block;
+}
+
+input,select{
+width:100%;
+padding:15px;
+border-radius:12px;
+border:none;
+margin:10px 0;
+background:#1e293b;
+color:white;
+}
+
+.transaction{
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+}
+
+.bottom-nav{
+position:absolute;
+bottom:0;
+width:100%;
+background:#111827;
+display:flex;
+justify-content:space-around;
+padding:15px;
+color:white;
+font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-frame">
+
+<div id="loginPage" class="page active">
+<h2>AG WADA LOGIN</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="showRegister()">Register</button>
+</div>
+
+<div id="registerPage" class="page">
+<h2>Create Account</h2>
+<input type="text" id="regName" placeholder="Full Name">
+<input type="email" id="regEmail" placeholder="Email">
+<input type="password" id="regPassword" placeholder="Password">
+<button onclick="register()">Register</button>
+<button onclick="showLogin()">Back To Login</button>
+</div>
+
+<div id="homePage" class="page">
+
+<div class="topbar">
+<div id="time">12:00 AM</div>
+<div>4G 84%</div>
+</div>
+
+<div class="header">
+<div style="display:flex;gap:10px;align-items:center;">
+<div class="avatar">👤</div>
+<div>
+<h3 id="username">Professor</h3>
+<p>Welcome Back</p>
+</div>
+</div>
+<button onclick="toggleTheme()">🌙</button>
+</div>
+
+<div class="balance-card">
+<p>Wallet Balance</p>
+<div class="balance" id="balance">₦5,000.00</div>
+<button onclick="showFundWallet()">Fund Wallet</button>
+</div>
+
+<div class="services">
+<h3 style="margin-bottom:15px;">Services</h3>
+
+<div class="services-grid">
+
+<div class="service" onclick="showAirtime()">
+<div class="icon">📞</div>
+<p>Airtime</p>
+</div>
+
+<div class="service" onclick="showData()">
+<div class="icon">🌐</div>
+<p>Data</p>
+</div>
+
+<div class="service" onclick="showElectricity()">
+<div class="icon">⚡</div>
+<p>Electricity</p>
+</div>
+
+<div class="service" onclick="showExamPin()">
+<div class="icon">📘</div>
+<p>Exam PIN</p>
+</div>
+
+<div class="service" onclick="showCableTV()">
+<div class="icon">📺</div>
+<p>Cable TV</p>
+</div>
+
+<div class="service" onclick="showRefer()">
+<div class="icon">👥</div>
+<p>Refer</p>
+</div>
+
+<div class="service" onclick="showPricing()">
+<div class="icon">💰</div>
+<p>Pricing</p>
+</div>
+
+<div class="service" onclick="showHistory()">
+<div class="icon">📜</div>
+<p>History</p>
+</div>
+
+</div>
+</div>
+
+<div class="bottom-nav">
+<div onclick="goHome()">🏠</div>
+<div onclick="showProfile()">👤</div>
+<div onclick="showPricing()">💰</div>
+<div onclick="logout()">🚪</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let balance = 5000;
+let transactions = [];
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+document.getElementById(id).classList.add('active');
+}
+
+function showRegister(){showPage('registerPage');}
+function showLogin(){showPage('loginPage');}
+function goHome(){showPage('homePage');}
+
+function register(){
+const name = document.getElementById('regName').value;
+localStorage.setItem('username',name);
+showPage('homePage');
+document.getElementById('username').innerText = name;
+}
+
+function login(){
+const email = document.getElementById('loginEmail').value;
+const password = document.getElementById('loginPassword').value;
+if(email && password){
+showPage('homePage');
+const name = localStorage.getItem('username') || 'Professor';
+document.getElementById('username').innerText = name;
+}else{
+alert('Enter login details');
+}
+}
+
+function logout(){showPage('loginPage');}
+
+function updateBalance(){
+document.getElementById('balance').innerText =
+'₦' + balance.toLocaleString(undefined,{minimumFractionDigits:2});
+}
+
+function toggleTheme(){
+document.body.classList.toggle('light');
+}
+
+function showFundWallet(){
+alert('Account verification as required by the Central Bank of Nigeria (CBN). Before you can fund your wallet with a virtual account we would need to verify your identity using your NIN or BVN.');
+}
+
+function showAirtime(){alert('Airtime Page');}
+function showData(){alert('Data Page');}
+function showElectricity(){alert('Electricity Page');}
+function showExamPin(){alert('Exam PIN Page');}
+function showCableTV(){alert('Cable TV Page');}
+function showRefer(){alert('Referral Code: AGWADA500');}
+function showPricing(){alert('Pricing Page');}
+function showHistory(){alert('Transaction History');}
+function showProfile(){alert('Profile Settings');}
+
+function updateTime(){
+const now = new Date();
+let hours = now.getHours();
+let minutes = now.getMinutes();
+let ampm = hours >= 12 ? 'PM' : 'AM';
+hours = hours % 12;
+hours = hours ? hours : 12;
+minutes = minutes < 10 ? '0' + minutes : minutes;
+document.getElementById('time').innerText = hours + ':' + minutes + ' ' + ampm;
+}
+
+setInterval(updateTime,1000);
+updateTime();
+updateBalance();
+</script>
+
+</body>
+</html>
